@@ -10,6 +10,8 @@ ENV NODE_ENV=production \
     PORT=7020
 
 COPY package.json package-lock.json ./
+# úprava node-csfd-api po instalaci (název se závorkou uvnitř) — skript musí být tady před npm ci
+COPY scripts/patch-node-csfd-api.mjs ./scripts/
 RUN npm ci --omit=dev && npm cache clean --force
 
 COPY src ./src
